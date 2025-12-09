@@ -1,0 +1,481 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		/* App */
+		F000000000000001 /* HumanCareApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000001 /* HumanCareApp.swift */; };
+		F000000000000002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000002 /* AppState.swift */; };
+
+		/* Models */
+		F000000000000010 /* Patient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000010 /* Patient.swift */; };
+		F000000000000011 /* Appointment.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000011 /* Appointment.swift */; };
+		F000000000000012 /* MedicalRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000012 /* MedicalRecord.swift */; };
+
+		/* Views */
+		F000000000000020 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000020 /* ContentView.swift */; };
+		F000000000000021 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000021 /* SettingsView.swift */; };
+
+		/* Services */
+		F000000000000030 /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000030 /* ThemeManager.swift */; };
+		F000000000000031 /* ShortcutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000031 /* ShortcutManager.swift */; };
+		F000000000000032 /* DatabaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000032 /* DatabaseService.swift */; };
+		F000000000000033 /* EncryptionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000033 /* EncryptionService.swift */; };
+		F000000000000034 /* iCloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F100000000000034 /* iCloudSyncService.swift */; };
+
+		/* Resources */
+		F000000000000040 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F100000000000040 /* Localizable.xcstrings */; };
+		F000000000000041 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F100000000000041 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		/* Product */
+		F200000000000000 /* HumanCare.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HumanCare.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		/* App */
+		F100000000000001 /* HumanCareApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HumanCareApp.swift; sourceTree = "<group>"; };
+		F100000000000002 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+
+		/* Models */
+		F100000000000010 /* Patient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Patient.swift; sourceTree = "<group>"; };
+		F100000000000011 /* Appointment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Appointment.swift; sourceTree = "<group>"; };
+		F100000000000012 /* MedicalRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicalRecord.swift; sourceTree = "<group>"; };
+
+		/* Views */
+		F100000000000020 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F100000000000021 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+
+		/* Services */
+		F100000000000030 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		F100000000000031 /* ShortcutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutManager.swift; sourceTree = "<group>"; };
+		F100000000000032 /* DatabaseService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseService.swift; sourceTree = "<group>"; };
+		F100000000000033 /* EncryptionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncryptionService.swift; sourceTree = "<group>"; };
+		F100000000000034 /* iCloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCloudSyncService.swift; sourceTree = "<group>"; };
+
+		/* Resources */
+		F100000000000040 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F100000000000041 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F100000000000042 /* HumanCare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = HumanCare.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F300000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F400000000000000 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				F400000000000001 /* HumanCare */,
+				F400000000000099 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F400000000000099 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F200000000000000 /* HumanCare.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F400000000000001 /* HumanCare */ = {
+			isa = PBXGroup;
+			children = (
+				F400000000000002 /* App */,
+				F400000000000003 /* Models */,
+				F400000000000004 /* Views */,
+				F400000000000005 /* Services */,
+				F400000000000006 /* Resources */,
+				F100000000000042 /* HumanCare.entitlements */,
+			);
+			path = HumanCare;
+			sourceTree = "<group>";
+		};
+		F400000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000001 /* HumanCareApp.swift */,
+				F100000000000002 /* AppState.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F400000000000003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000010 /* Patient.swift */,
+				F100000000000011 /* Appointment.swift */,
+				F100000000000012 /* MedicalRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		F400000000000004 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000020 /* ContentView.swift */,
+				F400000000000007 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F400000000000007 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000021 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		F400000000000005 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F400000000000008 /* Accessibility */,
+				F400000000000009 /* Database */,
+				F40000000000000A /* Encryption */,
+				F40000000000000B /* Sync */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F400000000000008 /* Accessibility */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000030 /* ThemeManager.swift */,
+				F100000000000031 /* ShortcutManager.swift */,
+			);
+			path = Accessibility;
+			sourceTree = "<group>";
+		};
+		F400000000000009 /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000032 /* DatabaseService.swift */,
+			);
+			path = Database;
+			sourceTree = "<group>";
+		};
+		F40000000000000A /* Encryption */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000033 /* EncryptionService.swift */,
+			);
+			path = Encryption;
+			sourceTree = "<group>";
+		};
+		F40000000000000B /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000034 /* iCloudSyncService.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		F400000000000006 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F100000000000040 /* Localizable.xcstrings */,
+				F100000000000041 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F500000000000000 /* HumanCare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F700000000000000 /* Build configuration list for PBXNativeTarget "HumanCare" */;
+			buildPhases = (
+				F600000000000001 /* Sources */,
+				F300000000000000 /* Frameworks */,
+				F600000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HumanCare;
+			productName = HumanCare;
+			productReference = F200000000000000 /* HumanCare.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F800000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					F500000000000000 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = F700000000000001 /* Build configuration list for PBXProject "HumanCare" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				fr,
+				Base,
+			);
+			mainGroup = F400000000000000;
+			productRefGroup = F400000000000099 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F500000000000000 /* HumanCare */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F600000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F000000000000040 /* Localizable.xcstrings in Resources */,
+				F000000000000041 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F600000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F000000000000001 /* HumanCareApp.swift in Sources */,
+				F000000000000002 /* AppState.swift in Sources */,
+				F000000000000010 /* Patient.swift in Sources */,
+				F000000000000011 /* Appointment.swift in Sources */,
+				F000000000000012 /* MedicalRecord.swift in Sources */,
+				F000000000000020 /* ContentView.swift in Sources */,
+				F000000000000021 /* SettingsView.swift in Sources */,
+				F000000000000030 /* ThemeManager.swift in Sources */,
+				F000000000000031 /* ShortcutManager.swift in Sources */,
+				F000000000000032 /* DatabaseService.swift in Sources */,
+				F000000000000033 /* EncryptionService.swift in Sources */,
+				F000000000000034 /* iCloudSyncService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F900000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F900000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		F900000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HumanCare/HumanCare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HumanCare;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.medical";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.humancare.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		F900000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = HumanCare/HumanCare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = HumanCare;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.medical";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.humancare.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F700000000000000 /* Build configuration list for PBXNativeTarget "HumanCare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F900000000000003 /* Debug */,
+				F900000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F700000000000001 /* Build configuration list for PBXProject "HumanCare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F900000000000001 /* Debug */,
+				F900000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F800000000000000 /* Project object */;
+}

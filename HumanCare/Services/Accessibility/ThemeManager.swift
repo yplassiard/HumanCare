@@ -104,7 +104,7 @@ final class ThemeManager: ObservableObject {
 }
 
 /// App color theme
-struct Theme: Identifiable, Codable, Equatable {
+struct Theme: Identifiable, Codable, Equatable, Hashable {
     let id: String
     let name: String
     let isBuiltIn: Bool
