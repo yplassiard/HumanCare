@@ -71,26 +71,23 @@ struct SidebarView: View {
     }
 }
 
-// MARK: - Placeholder Views
+// MARK: - Patient List View
 
 struct PatientListView: View {
     @EnvironmentObject private var appState: AppState
-    @State private var patients = Patient.samples
+    @StateObject private var patientStore = PatientStore.shared
     @State private var searchText = ""
-    @State private var selectedPatient: Patient?
+    @State private var selectedPatientID: UUID?
 
     var filteredPatients: [Patient] {
-        if searchText.isEmpty {
-            return patients
-        }
-        return patients.filter { $0.searchText.contains(searchText.lowercased()) }
+        patientStore.search(query: searchText)
     }
 
     var body: some View {
         NavigationSplitView {
-            List(filteredPatients, selection: $selectedPatient) { patient in
+            List(filteredPatients, selection: $selectedPatientID) { patient in
                 PatientRowView(patient: patient)
-                    .tag(patient)
+                    .tag(patient.id)
             }
             .searchable(text: $searchText, prompt: "Rechercher un patient")
             .navigationTitle("Patients")
@@ -106,8 +103,9 @@ struct PatientListView: View {
                 }
             }
         } detail: {
-            if let patient = selectedPatient {
-                PatientDetailView(patient: patient)
+            if let patientID = selectedPatientID,
+               let index = patientStore.patients.firstIndex(where: { $0.id == patientID }) {
+                PatientDetailView(patient: $patientStore.patients[index])
             } else {
                 ContentUnavailableView(
                     "Aucun patient sélectionné",
@@ -127,14 +125,35 @@ struct PatientRowView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(patient.displayName)
-                .font(.headline)
-                .foregroundColor(theme.primaryText)
+            HStack {
+                Text(patient.displayName)
+                    .font(.headline)
+                    .foregroundColor(theme.primaryText)
 
-            if let phone = patient.phonePrimary {
-                Text(phone)
-                    .font(.caption)
-                    .foregroundColor(theme.secondaryText)
+                if !patient.isActive {
+                    Text("Inactif")
+                        .font(.caption2)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Color.secondary.opacity(0.3))
+                        .cornerRadius(4)
+                }
+            }
+
+            HStack {
+                if let phone = patient.phonePrimary {
+                    Text(phone)
+                        .font(.caption)
+                        .foregroundColor(theme.secondaryText)
+                }
+
+                if let age = patient.age {
+                    Text("•")
+                        .foregroundColor(theme.secondaryText)
+                    Text("\(age) ans")
+                        .font(.caption)
+                        .foregroundColor(theme.secondaryText)
+                }
             }
         }
         .padding(.vertical, 4)
@@ -145,12 +164,12 @@ struct PatientRowView: View {
 }
 
 struct PatientDetailView: View {
-    let patient: Patient
+    @Binding var patient: Patient
     @State private var selectedTab = 0
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            PatientInfoTab(patient: patient)
+            PatientInfoTab(patient: $patient)
                 .tabItem { Label("Informations", systemImage: "person") }
                 .tag(0)
 
@@ -175,119 +194,182 @@ struct PatientDetailView: View {
     }
 }
 
-// Patient tab placeholders
-struct PatientInfoTab: View {
-    let patient: Patient
-    var body: some View {
-        Form {
-            Section("Identité") {
-                LabeledContent("Nom", value: patient.lastName)
-                LabeledContent("Prénom", value: patient.firstName)
-                if let age = patient.age {
-                    LabeledContent("Âge", value: "\(age) ans")
-                }
-                if let gender = patient.gender {
-                    LabeledContent("Genre", value: gender.displayName)
-                }
-            }
+// MARK: - Calendar View
 
-            Section("Contact") {
-                if let email = patient.email {
-                    LabeledContent("Email", value: email)
+struct CalendarView: View {
+    @StateObject private var appointmentStore = AppointmentStore.shared
+    @StateObject private var patientStore = PatientStore.shared
+    @State private var selectedDate = Date()
+    @State private var showNewAppointment = false
+
+    var appointmentsForSelectedDate: [Appointment] {
+        appointmentStore.appointments.filter { appointment in
+            Calendar.current.isDate(appointment.startTime, inSameDayAs: selectedDate)
+        }.sorted { $0.startTime < $1.startTime }
+    }
+
+    var body: some View {
+        HSplitView {
+            // Calendar picker
+            VStack {
+                DatePicker(
+                    "Date",
+                    selection: $selectedDate,
+                    displayedComponents: .date
+                )
+                .datePickerStyle(.graphical)
+                .padding()
+
+                Spacer()
+            }
+            .frame(minWidth: 280, maxWidth: 320)
+
+            // Appointments list
+            VStack(alignment: .leading) {
+                HStack {
+                    Text(selectedDate.formatted(date: .complete, time: .omitted))
+                        .font(.title2.bold())
+
+                    Spacer()
+
+                    Button {
+                        showNewAppointment = true
+                    } label: {
+                        Label("Nouveau", systemImage: "plus")
+                    }
+                    .accessibilityLabel("Nouveau rendez-vous")
                 }
-                if let phone = patient.phonePrimary {
-                    LabeledContent("Téléphone", value: phone)
-                }
-                if let address = patient.formattedAddress {
-                    LabeledContent("Adresse", value: address)
+                .padding()
+
+                if appointmentsForSelectedDate.isEmpty {
+                    ContentUnavailableView(
+                        "Aucun rendez-vous",
+                        systemImage: "calendar",
+                        description: Text("Aucun rendez-vous prévu ce jour")
+                    )
+                } else {
+                    List(appointmentsForSelectedDate) { appointment in
+                        CalendarAppointmentRow(
+                            appointment: appointment,
+                            patient: patientStore.patient(for: appointment.patientID)
+                        )
+                    }
                 }
             }
         }
-        .formStyle(.grouped)
-        .accessibilityLabel("Informations du patient")
-    }
-}
-
-struct PatientMedicalTab: View {
-    let patient: Patient
-    var body: some View {
-        ContentUnavailableView(
-            "Dossier médical",
-            systemImage: "heart.text.square",
-            description: Text("Le dossier médical sera affiché ici")
-        )
-    }
-}
-
-struct PatientAppointmentsTab: View {
-    let patient: Patient
-    var body: some View {
-        ContentUnavailableView(
-            "Rendez-vous",
-            systemImage: "calendar",
-            description: Text("Les rendez-vous seront affichés ici")
-        )
-    }
-}
-
-struct PatientDocumentsTab: View {
-    let patient: Patient
-    var body: some View {
-        ContentUnavailableView(
-            "Documents",
-            systemImage: "doc",
-            description: Text("Les documents seront affichés ici")
-        )
-    }
-}
-
-struct PatientBillingTab: View {
-    let patient: Patient
-    var body: some View {
-        ContentUnavailableView(
-            "Facturation",
-            systemImage: "eurosign.circle",
-            description: Text("La facturation sera affichée ici")
-        )
-    }
-}
-
-struct CalendarView: View {
-    var body: some View {
-        ContentUnavailableView(
-            "Calendrier",
-            systemImage: "calendar",
-            description: Text("Le calendrier sera affiché ici")
-        )
         .navigationTitle("Calendrier")
+        .sheet(isPresented: $showNewAppointment) {
+            AppointmentEditorView(mode: .create)
+        }
     }
 }
+
+struct CalendarAppointmentRow: View {
+    let appointment: Appointment
+    let patient: Patient?
+
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(appointment.formattedTime)
+                    .font(.headline)
+
+                if let patient = patient {
+                    Text(patient.displayName)
+                        .font(.body)
+                }
+
+                HStack {
+                    Label(appointment.type.displayName, systemImage: appointment.type.icon)
+                        .font(.caption)
+
+                    if let reason = appointment.reason {
+                        Text("• \(reason)")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                }
+            }
+
+            Spacer()
+
+            Text(appointment.status.displayName)
+                .font(.caption)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(statusColor.opacity(0.2))
+                .foregroundColor(statusColor)
+                .cornerRadius(4)
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(appointment.formattedTime), \(patient?.displayName ?? "Patient inconnu"), \(appointment.type.displayName)")
+    }
+
+    var statusColor: Color {
+        switch appointment.status {
+        case .scheduled, .confirmed: return .blue
+        case .arrived, .inProgress: return .orange
+        case .completed: return .green
+        case .cancelled, .noShow: return .red
+        }
+    }
+}
+
+// MARK: - Search View
 
 struct SearchView: View {
+    @StateObject private var patientStore = PatientStore.shared
     @State private var searchText = ""
+
+    var searchResults: [Patient] {
+        guard !searchText.isEmpty else { return [] }
+        return patientStore.search(query: searchText)
+    }
 
     var body: some View {
         VStack {
-            TextField("Rechercher...", text: $searchText)
+            TextField("Rechercher un patient...", text: $searchText)
                 .textFieldStyle(.roundedBorder)
                 .padding()
                 .accessibilityLabel("Champ de recherche")
 
-            Spacer()
-
-            ContentUnavailableView(
-                "Recherche",
-                systemImage: "magnifyingglass",
-                description: Text("Entrez un terme de recherche")
-            )
+            if searchText.isEmpty {
+                ContentUnavailableView(
+                    "Recherche",
+                    systemImage: "magnifyingglass",
+                    description: Text("Entrez un nom, email ou téléphone")
+                )
+            } else if searchResults.isEmpty {
+                ContentUnavailableView(
+                    "Aucun résultat",
+                    systemImage: "magnifyingglass",
+                    description: Text("Aucun patient ne correspond à \"\(searchText)\"")
+                )
+            } else {
+                List(searchResults) { patient in
+                    NavigationLink(value: patient) {
+                        PatientRowView(patient: patient)
+                    }
+                }
+            }
         }
         .navigationTitle("Recherche")
     }
 }
 
+// MARK: - Global Search View
+
 struct GlobalSearchView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var appState: AppState
+    @StateObject private var patientStore = PatientStore.shared
     @State private var searchText = ""
+
+    var searchResults: [Patient] {
+        guard !searchText.isEmpty else { return [] }
+        return patientStore.search(query: searchText)
+    }
 
     var body: some View {
         NavigationStack {
@@ -296,6 +378,22 @@ struct GlobalSearchView: View {
                     .textFieldStyle(.roundedBorder)
                     .padding()
                     .accessibilityLabel("Recherche globale")
+
+                if searchResults.isEmpty && !searchText.isEmpty {
+                    Text("Aucun résultat")
+                        .foregroundColor(.secondary)
+                        .padding()
+                } else {
+                    List(searchResults) { patient in
+                        Button {
+                            appState.navigateToPatient(patient.id)
+                            dismiss()
+                        } label: {
+                            PatientRowView(patient: patient)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
 
                 Spacer()
             }
@@ -310,90 +408,95 @@ struct GlobalSearchView: View {
     }
 }
 
+// MARK: - Command Palette View
+
 struct CommandPaletteView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var appState: AppState
     @State private var commandText = ""
+
+    struct Command: Identifiable {
+        let id = UUID()
+        let name: String
+        let icon: String
+        let shortcut: String
+        let action: () -> Void
+    }
+
+    var commands: [Command] {
+        [
+            Command(name: "Nouveau patient", icon: "person.badge.plus", shortcut: "⌘N") {
+                appState.showNewPatient = true
+                dismiss()
+            },
+            Command(name: "Nouveau rendez-vous", icon: "calendar.badge.plus", shortcut: "⌘⇧N") {
+                appState.showNewAppointment = true
+                dismiss()
+            },
+            Command(name: "Aller aux patients", icon: "person.2", shortcut: "⌘1") {
+                appState.selectedSection = .patients
+                dismiss()
+            },
+            Command(name: "Aller au calendrier", icon: "calendar", shortcut: "⌘2") {
+                appState.selectedSection = .calendar
+                dismiss()
+            },
+            Command(name: "Recherche", icon: "magnifyingglass", shortcut: "⌘3") {
+                appState.selectedSection = .search
+                dismiss()
+            },
+            Command(name: "Préférences", icon: "gearshape", shortcut: "⌘4") {
+                appState.selectedSection = .settings
+                dismiss()
+            },
+        ]
+    }
+
+    var filteredCommands: [Command] {
+        guard !commandText.isEmpty else { return commands }
+        return commands.filter { $0.name.lowercased().contains(commandText.lowercased()) }
+    }
 
     var body: some View {
         NavigationStack {
-            VStack {
-                TextField("Commande...", text: $commandText)
+            VStack(spacing: 0) {
+                TextField("Tapez une commande...", text: $commandText)
                     .textFieldStyle(.roundedBorder)
                     .padding()
                     .accessibilityLabel("Palette de commandes")
 
-                List {
-                    Text("Nouveau patient").accessibilityLabel("Commande: Nouveau patient")
-                    Text("Nouveau rendez-vous").accessibilityLabel("Commande: Nouveau rendez-vous")
-                    Text("Rechercher...").accessibilityLabel("Commande: Rechercher")
-                }
+                Divider()
 
-                Spacer()
+                List(filteredCommands) { command in
+                    Button {
+                        command.action()
+                    } label: {
+                        HStack {
+                            Image(systemName: command.icon)
+                                .frame(width: 24)
+
+                            Text(command.name)
+
+                            Spacer()
+
+                            Text(command.shortcut)
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(command.name), raccourci \(command.shortcut)")
+                }
             }
             .navigationTitle("Commandes")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Fermer") { dismiss() }
+                        .keyboardShortcut(.escape)
                 }
             }
         }
         .frame(minWidth: 400, minHeight: 300)
-    }
-}
-
-struct PatientEditorView: View {
-    enum Mode { case create, edit }
-    let mode: Mode
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Identité") {
-                    TextField("Prénom", text: .constant(""))
-                        .accessibilityLabel("Prénom du patient")
-                    TextField("Nom", text: .constant(""))
-                        .accessibilityLabel("Nom du patient")
-                }
-            }
-            .navigationTitle(mode == .create ? "Nouveau patient" : "Modifier patient")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Enregistrer") { dismiss() }
-                }
-            }
-        }
-        .frame(minWidth: 500, minHeight: 400)
-    }
-}
-
-struct AppointmentEditorView: View {
-    enum Mode { case create, edit }
-    let mode: Mode
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Rendez-vous") {
-                    DatePicker("Date", selection: .constant(Date()))
-                        .accessibilityLabel("Date du rendez-vous")
-                }
-            }
-            .navigationTitle(mode == .create ? "Nouveau rendez-vous" : "Modifier rendez-vous")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Enregistrer") { dismiss() }
-                }
-            }
-        }
-        .frame(minWidth: 500, minHeight: 400)
     }
 }
 
