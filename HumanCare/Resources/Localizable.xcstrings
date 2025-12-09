@@ -1,0 +1,72 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "section.patients" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Patients" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Patients" } }
+      }
+    },
+    "section.calendar" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Calendar" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Calendrier" } }
+      }
+    },
+    "section.search" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche" } }
+      }
+    },
+    "section.settings" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Préférences" } }
+      }
+    },
+    "accessibility.patient.add" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add patient" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajouter un patient" } }
+      }
+    },
+    "accessibility.patient.edit" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit patient" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Modifier le patient" } }
+      }
+    },
+    "accessibility.patient.delete" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete patient" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer le patient" } }
+      }
+    },
+    "accessibility.search.global" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Global search" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Recherche globale" } }
+      }
+    },
+    "accessibility.appointment.new" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New appointment" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nouveau rendez-vous" } }
+      }
+    },
+    "error.generic" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "An error occurred" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Une erreur s'est produite" } }
+      }
+    },
+    "success.saved" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Saved successfully" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Enregistré avec succès" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
